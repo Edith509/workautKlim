@@ -1,0 +1,227 @@
+:root {
+  /* Телеграм-подобные цвета */
+  --tg-bg: #f4f5f7;
+  --tg-surface: #ffffff;
+  --tg-border: #e3e4ea;
+  --tg-primary: #3390ec;
+  --tg-primary-soft: rgba(51, 144, 236, 0.12);
+  --tg-text-main: #0f172a;
+  --tg-text-muted: #6b7280;
+  --tg-danger: #ef4444;
+  --tg-radius-lg: 16px;
+  --tg-radius-pill: 9999px;
+}
+
+/* Сброс и базовые стили */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--tg-bg);
+  color: var(--tg-text-main);
+}
+
+/* Контейнер как у мини-аппа (центрированный, фиксированная ширина) */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 12px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  background: var(--tg-surface);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Хедер */
+.app-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tg-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.app-subtitle {
+  font-size: 12px;
+  color: var(--tg-text-muted);
+}
+
+/* Переключатель ролей */
+.app-role-switch {
+  display: flex;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid var(--tg-border);
+  background: #f9fafb;
+  gap: 2px;
+}
+
+.app-role-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--tg-text-muted);
+}
+
+.app-role-btn--active {
+  background: var(--tg-primary);
+  color: white;
+}
+
+/* Контент */
+.app-content {
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+}
+
+/* Tabs */
+.tg-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: #f3f4f6;
+  padding: 3px;
+  border-radius: var(--tg-radius-pill);
+}
+
+.tg-tab {
+  flex: 1;
+  border-radius: var(--tg-radius-pill);
+  padding: 6px 10px;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--tg-text-muted);
+}
+
+.tg-tab--active {
+  background: #ffffff;
+  color: var(--tg-text-main);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* Карточки */
+.tg-card {
+  border-radius: var(--tg-radius-lg);
+  border: 1px solid var(--tg-border);
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.tg-card + .tg-card {
+  margin-top: 8px;
+}
+
+.tg-card-header {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tg-card-sub {
+  font-size: 12px;
+  color: var(--tg-text-muted);
+}
+
+.tg-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--tg-border);
+  color: var(--tg-text-muted);
+}
+
+/* Кнопки */
+.tg-btn {
+  border-radius: var(--tg-radius-pill);
+  border: none;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tg-btn-primary {
+  background: var(--tg-primary);
+  color: white;
+}
+
+.tg-btn-outline {
+  background: #ffffff;
+  border: 1px solid var(--tg-border);
+  color: var(--tg-text-main);
+}
+
+.tg-btn-danger {
+  background: var(--tg-danger);
+  color: white;
+}
+
+/* Формы */
+.tg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.tg-label {
+  font-size: 12px;
+  color: var(--tg-text-muted);
+}
+
+.tg-input,
+.tg-textarea {
+  border-radius: 10px;
+  border: 1px solid var(--tg-border);
+  padding: 6px 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.tg-input:focus,
+.tg-textarea:focus {
+  border-color: var(--tg-primary);
+  box-shadow: 0 0 0 1px var(--tg-primary-soft);
+}
+
+.tg-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+/* Маленький текст статуса */
+.tg-status {
+  font-size: 11px;
+  color: var(--tg-text-muted);
+  margin-top: 4px;
+}
